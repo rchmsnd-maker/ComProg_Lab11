@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Dashboard</title>
+</head>
+<body>
+
+<h2>Profile Management</h2>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for msg in messages %}
+      <p style='color:green;'>{{ msg }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="text" name="display_name" placeholder="Name" required>
+    <input type="file" name="image" required>
+    <button type="submit">Upload</button>
+</form>
+
+<hr>
+
+<h2>Users</h2>
+
+{% for user in users %}
+    <p><b>{{ user[1] }}</b></p>
+    <img src="{{ url_for('static', filename='uploads/' + user[2]) }}" width="120">
+    <hr>
+{% endfor %}
+
+</body>
+</html>
